@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afina · Clases de música</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7FB;color:#101828;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{margin:0}
+.display{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn-primary{background:#1D4ED8;color:#fff;height:48px;padding:0 24px;font-size:16px}
+.btn-primary:hover{background:#1E40AF}
+.btn-soft{background:#EEF2FF;color:#1E3A8A;padding:12px 16px}
+.btn-soft:hover{background:#E0E7FF}
+select{font:inherit;height:44px;border:1px solid #D0D5DD;border-radius:10px;padding:0 12px;background:#fff;color:#101828;width:100%}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#344054}
+.pill{height:44px;padding:0 16px;border-radius:999px;border:1px solid #D0D5DD;background:#fff;color:#344054;font:inherit;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.card{background:#fff;border:1px solid #E4E7EC;border-radius:16px}
+.grid{display:grid;gap:20px}
+.tag{font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;background:#F2F4F7;color:#344054}
+.tag.ok{background:#ECFDF3;color:#05603A}
+:focus-visible{outline:3px solid #93C5FD;outline-offset:2px}
+@media (max-width:640px){h1.hero{font-size:40px!important}}
+</style>
+</head>
+<body>
+
+<header style="background:#fff;border-bottom:1px solid #E4E7EC">
+<nav class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px">
+<a href="#inicio" style="display:flex;align-items:center;gap:8px;text-decoration:none">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v7a4 4 0 0 0 8 0V3"/><path d="M12 14v7"/></svg>
+<span class="display" style="font-weight:800;font-size:26px;letter-spacing:-.5px">afina</span>
+</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px;font-weight:500">
+<a href="#como-funciona" style="color:#344054;text-decoration:none">Cómo funciona</a>
+<a href="#confianza" style="color:#344054;text-decoration:none">Confianza</a>
+<a href="#profesores" style="color:#344054;text-decoration:none">Soy profesor</a>
+<a href="#buscar" class="btn btn-primary" style="height:44px;padding:0 20px;font-size:15px">Reservar clase</a>
+</div>
+</nav>
+</header>
+
+<section id="inicio" style="background:#fff">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<span style="align-self:flex-start;background:#EEF2FF;color:#1E3A8A;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px">Lanzamiento en Samborondón y Guayaquil</span>
+<h1 class="display hero" style="font-weight:800;font-size:56px;line-height:1.05;letter-spacing:-1.5px">Clases de música con profesores seleccionados por músicos.</h1>
+<p style="margin:0;font-size:19px;line-height:1.6;color:#475467;max-width:560px">Para niños de 6 a 15 años, a domicilio u online. En Afina los profesores pasan una selección antes de aparecer y las familias se registran con datos verificados.</p>
+
+<form id="buscar" class="card" style="padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 32px rgba(16,24,40,.08);border-color:#D0D5DD">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+<label class="f">Instrumento
+<select id="f-inst"><option value="guitarra">Guitarra</option><option value="piano">Piano</option><option value="violin">Violín</option><option value="canto">Canto</option></select></label>
+<label class="f">Edad del alumno
+<select id="f-edad"><option value="0">6 a 9 años</option><option value="1">10 a 12 años</option><option value="2">13 a 15 años</option></select></label>
+<label class="f">Sector
+<select id="f-sector"><option value="0">Samborondón</option><option value="1">Guayaquil norte</option><option value="2">Guayaquil centro</option><option value="3">Vía a la Costa</option></select></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div role="group" aria-label="Modalidad" style="display:flex;gap:8px">
+<button type="button" class="pill" id="m-d" aria-pressed="true">A domicilio</button>
+<button type="button" class="pill" id="m-o" aria-pressed="false">Online</button>
+</div>
+<button type="submit" class="btn btn-primary">Buscar profesores</button>
+</div>
+</form>
+</div>
+
+<div style="flex:1 1 340px;min-width:0;display:flex;justify-content:center">
+<div style="width:100%;max-width:380px;background:#101828;color:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<p style="margin:0;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#98A2B3">Tu próxima clase</p>
+<div style="display:flex;align-items:center;gap:14px">
+<div id="hero-av" style="width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none"></div>
+<div><p style="margin:0;font-weight:600;font-size:18px">Andrea M.</p><p style="margin:4px 0 0;color:#D0D5DD;font-size:14px">Guitarra · Clase de prueba</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:#EAECF0">
+<p style="margin:0">Sábado, 10:00 · A domicilio</p><p style="margin:0">Pago confirmado · $15</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="background:#1E3A8A;color:#DBEAFE;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">Profesor seleccionado</span>
+<span style="background:#1E3A8A;color:#DBEAFE;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">Familia verificada</span>
+</div>
+<p style="margin:0;font-size:12px;color:#98A2B3">Vista de ejemplo</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="resultados" class="wrap" style="padding-top:64px;padding-bottom:16px" aria-live="polite">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px">
+<div>
+<h2 class="display" id="res-title" style="font-size:36px;letter-spacing:-1px">Profesores en Afina</h2>
+<p id="res-sub" style="margin:8px 0 0;font-size:17px;color:#475467">Elige instrumento, edad, sector y modalidad, y pulsa Buscar profesores.</p>
+</div>
+<span style="font-size:14px;color:#667085">Perfiles de ejemplo</span>
+</div>
+<div id="res-grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))"></div>
+</section>
+
+<section id="como-funciona" class="wrap" style="padding-top:64px;padding-bottom:64px">
+<h2 class="display" style="font-size:40px;letter-spacing:-1px;margin-bottom:12px">Cómo funciona</h2>
+<p style="margin:0 0 40px;font-size:18px;color:#475467">De la búsqueda a la primera clase en cuatro pasos.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<div class="card" style="padding:24px"><span style="width:40px;height:40px;border-radius:10px;background:#EEF2FF;color:#1D4ED8;display:flex;align-items:center;justify-content:center;font-weight:700">1</span><h3 style="font-size:19px;margin:12px 0">Elige</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#475467">Instrumento, edad y modalidad. Solo ves profesores aprobados por Afina.</p></div>
+<div class="card" style="padding:24px"><span style="width:40px;height:40px;border-radius:10px;background:#EEF2FF;color:#1D4ED8;display:flex;align-items:center;justify-content:center;font-weight:700">2</span><h3 style="font-size:19px;margin:12px 0">Reserva una prueba</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#475467">Agenda una clase de prueba antes de comprometerte con un profesor.</p></div>
+<div class="card" style="padding:24px"><span style="width:40px;height:40px;border-radius:10px;background:#EEF2FF;color:#1D4ED8;display:flex;align-items:center;justify-content:center;font-weight:700">3</span><h3 style="font-size:19px;margin:12px 0">Paga en la plataforma</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#475467">La clase se confirma con el pago. Sin efectivo y sin sorpresas.</p></div>
+<div class="card" style="padding:24px"><span style="width:40px;height:40px;border-radius:10px;background:#EEF2FF;color:#1D4ED8;display:flex;align-items:center;justify-content:center;font-weight:700">4</span><h3 style="font-size:19px;margin:12px 0">Califica</h3><p style="margin:0;font-size:15px;line-height:1.55;color:#475467">Familias y profesores se califican después de cada clase.</p></div>
+</div>
+</section>
+
+<section id="confianza" style="background:#fff;border-top:1px solid #E4E7EC;border-bottom:1px solid #E4E7EC">
+<div class="wrap" style="padding-top:72px;padding-bottom:72px">
+<h2 class="display" style="font-size:40px;letter-spacing:-1px;margin-bottom:12px">Confianza en las dos direcciones</h2>
+<p style="margin:0 0 40px;font-size:18px;color:#475467;max-width:680px">Verificamos al profesor para la familia y a la familia para el profesor.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+<div style="background:#F6F7FB;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px" id="side-fam"><h3 class="display" style="font-size:26px">Para las familias</h3></div>
+<div style="background:#F6F7FB;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px" id="side-prof"><h3 class="display" style="font-size:26px">Para los profesores</h3></div>
+</div>
+</div>
+</section>
+
+<section id="profesores" style="padding:80px 24px">
+<div class="wrap" style="background:#1D4ED8;color:#fff;border-radius:24px;padding:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;max-width:1152px">
+<div style="flex:1 1 420px;min-width:0">
+<h2 class="display" style="font-size:36px;letter-spacing:-.5px;margin-bottom:12px">¿Enseñas música?</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#DBEAFE">Recibe reservas pagadas de familias verificadas, define tu horario y decide a qué clases vas. Afina cobra solo un 15 % de cada clase.</p>
+</div>
+<a href="#inicio" class="btn" style="background:#fff;color:#1E3A8A;padding:16px 24px;border-radius:12px">Postular como profesor</a>
+</div>
+</section>
+
+<footer style="background:#101828;color:#D0D5DD">
+<div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:40px;padding-bottom:40px;font-size:14px">
+<span class="display" style="font-weight:800;font-size:22px;color:#fff">afina</span>
+<span>Guayaquil, Ecuador · Afina: el primer paso para tocar bien</span>
+</div>
+</footer>
+
+<script>
+/*DATA*/
+// Edades: 0 = 6 a 9, 1 = 10 a 12, 2 = 13 a 15. Sectores: 0 Samborondón, 1 Guayaquil norte, 2 Guayaquil centro, 3 Vía a la Costa.
+// m: 'd' domicilio, 'o' online, 'do' ambas. Para usar una foto real: agregar photo:'fotos/nombre.jpg' (o un data URI).
+var PROFILES = [
+ {n:'Andrea M.',  i:'guitarra', a:[0,1,2], s:[0,1,2],   m:'do', r:'4,9', skin:'#E0A97F', hair:'#2B1B12', st:'long',  bg:'#DBEAFE', bio:'Guitarra clásica y popular. Enseña con canciones que los niños ya conocen.'},
+ {n:'Mateo V.',   i:'guitarra', a:[0,1,2], s:[0,3],   m:'do', r:'4,8', skin:'#F1C9A5', hair:'#4A2C17', st:'short', bg:'#FDE68A', bio:'Guitarra acústica y eléctrica. Clases de pocos acordes y mucha práctica.'},
+ {n:'Camila R.',  i:'guitarra', a:[0,1,2], s:[1,2,3],   m:'do', r:'4,7', skin:'#C68642', hair:'#1C1410', st:'bun',   bg:'#FBCFE8', bio:'Guitarra pop y rock para preadolescentes y adolescentes.'},
+ {n:'Javier P.',  i:'guitarra', a:[0,1,2], s:[1,2,3], m:'d',  r:'4,6', skin:'#8D5524', hair:'#120D0A', st:'curly', bg:'#BBF7D0', bio:'Guitarra a domicilio en el norte, centro y vía a la Costa.'},
+ {n:'Sofía L.',   i:'guitarra', a:[0,1,2], s:[],      m:'o',  r:'4,8', skin:'#F6D7B8', hair:'#B8742A', st:'long',  bg:'#E9D5FF', bio:'Guitarra online con partituras y videos entre clases.'},
+ {n:'Diego T.',   i:'guitarra', a:[0,1,2], s:[0,1,2], m:'do', r:'4,7', skin:'#E0A97F', hair:'#241711', st:'short', bg:'#FED7AA', bio:'Guitarra de punteo y acompañamiento. Prepara presentaciones del colegio.'},
+ {n:'Valentina Q.',i:'guitarra',a:[0,1,2], s:[0,2,3], m:'do', r:'4,9', skin:'#F1C9A5', hair:'#6B3E1E', st:'bun',   bg:'#BAE6FD', bio:'Primeros pasos en la guitarra, con juegos y mucha paciencia.'},
+ {n:'Esteban G.', i:'guitarra', a:[0,1,2], s:[0,1],   m:'do', r:'4,6', skin:'#C68642', hair:'#1C1410', st:'curly', bg:'#FECACA', bio:'Guitarra para todas las edades, de principiante a intermedio.'},
+ {n:'Daniel R.',  i:'piano',    a:[0,1,2], s:[0,1,2,3], m:'do', r:'4,9', skin:'#E0A97F', hair:'#1C1410', st:'short', bg:'#C7D2FE', bio:'Lectura musical desde cero y preparación para audiciones.'},
+ {n:'Paula H.',   i:'piano',    a:[0,1,2], s:[0,1,2,3],   m:'do', r:'4,8', skin:'#F6D7B8', hair:'#8A5A2B', st:'long',  bg:'#FBCFE8', bio:'Piano clásico y popular, con repertorio a elección del alumno.'},
+ {n:'Martín S.',  i:'piano',    a:[0,1,2], s:[0,1,2,3], m:'do', r:'4,7', skin:'#C68642', hair:'#241711', st:'curly', bg:'#BBF7D0', bio:'Piano para los más pequeños, con teoría a través del juego.'},
+ {n:'Isabela F.', i:'piano',    a:[0,1,2], s:[],      m:'o',  r:'4,8', skin:'#F1C9A5', hair:'#3B2314', st:'bun',   bg:'#FDE68A', bio:'Piano online con teclado o piano digital en casa.'},
+ {n:'Ricardo A.', i:'piano',    a:[0,1,2], s:[0,1,2,3],   m:'d',  r:'4,6', skin:'#8D5524', hair:'#0F0B09', st:'short', bg:'#BAE6FD', bio:'Piano solo a domicilio, con horarios flexibles por la tarde.'},
+ {n:'Lucía C.',   i:'violin',   a:[0,1,2], s:[0,1,2,3],m:'do',r:'4,9', skin:'#E0A97F', hair:'#2B1B12', st:'long',  bg:'#E9D5FF', bio:'Violín: técnica básica y repertorio para orquestas juveniles.'},
+ {n:'Andrés B.',  i:'violin',   a:[0,1,2], s:[0,1,2,3],   m:'do', r:'4,7', skin:'#F1C9A5', hair:'#5A3A1E', st:'short', bg:'#FED7AA', bio:'Violín para preadolescentes y adolescentes con oído musical.'},
+ {n:'Gabriela O.',i:'violin',   a:[0,1,2], s:[],      m:'o',  r:'4,8', skin:'#C68642', hair:'#1C1410', st:'bun',   bg:'#BBF7D0', bio:'Violín online, con atención a la postura y la afinación.'},
+ {n:'Renata D.',  i:'canto',    a:[0,1,2], s:[0,1,2], m:'do', r:'4,9', skin:'#F6D7B8', hair:'#7A4B22', st:'long',  bg:'#FBCFE8', bio:'Canto: respiración, afinación y confianza al cantar.'},
+ {n:'Fernando J.',i:'canto',    a:[0,1,2], s:[0,1,2,3],   m:'do', r:'4,6', skin:'#E0A97F', hair:'#241711', st:'curly', bg:'#C7D2FE', bio:'Canto popular y coros escolares para preadolescentes.'},
+ {n:'Carolina N.',i:'canto',    a:[0,1,2], s:[0,1,2],   m:'do', r:'4,8', skin:'#8D5524', hair:'#120D0A', st:'bun',   bg:'#FDE68A', bio:'Canto para niños pequeños, con juegos de voz y ritmo.'},
+ {n:'Pablo E.',   i:'canto',    a:[0,1,2], s:[0,1,2,3],m:'do',r:'4,7', skin:'#F1C9A5', hair:'#3B2314', st:'short', bg:'#BAE6FD', bio:'Canto y técnica vocal, a domicilio u online.'}
+];
+/*END*/
+
+var INST = {guitarra:'Guitarra', piano:'Piano', violin:'Violín', canto:'Canto'};
+var EDAD = ['6 a 9 años','10 a 12 años','13 a 15 años'];
+var SECT = ['Samborondón','Guayaquil norte','Guayaquil centro','Vía a la Costa'];
+
+function avatar(p){
+  if(p.photo){ return '<img src="'+p.photo+'" alt="Foto de '+p.n+'" style="width:100%;height:100%;object-fit:cover;display:block">'; }
+  var hairBack = p.st==='long' ? '<path d="M24 62c0-26 14-38 36-38s36 12 36 38v30H24z" fill="'+p.hair+'"/>' : '';
+  var hairTop = {
+    short:'<path d="M32 52c-2-20 10-30 28-30s30 10 28 30c-6-10-14-14-28-14s-22 4-28 14z" fill="'+p.hair+'"/>',
+    long:'<path d="M32 54c-2-22 10-32 28-32s30 10 28 32c-6-10-14-14-28-14s-22 4-28 14z" fill="'+p.hair+'"/>',
+    bun:'<circle cx="60" cy="20" r="11" fill="'+p.hair+'"/><path d="M32 54c-2-20 10-28 28-28s30 8 28 28c-6-10-14-14-28-14s-22 4-28 14z" fill="'+p.hair+'"/>',
+    curly:'<g fill="'+p.hair+'"><circle cx="38" cy="40" r="12"/><circle cx="52" cy="30" r="13"/><circle cx="68" cy="30" r="13"/><circle cx="82" cy="40" r="12"/></g>'
+  }[p.st];
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="Ilustración de '+p.n+'" style="width:100%;height:100%;display:block">'
+   +'<rect width="120" height="120" fill="'+p.bg+'"/>'+hairBack
+   +'<path d="M14 120c2-26 18-34 46-34s44 8 46 34z" fill="#1E3A8A"/>'
+   +'<rect x="51" y="74" width="18" height="16" rx="6" fill="'+p.skin+'"/>'
+   +'<ellipse cx="60" cy="56" rx="21" ry="24" fill="'+p.skin+'"/>'+hairTop
+   +'<circle cx="52" cy="58" r="2.2" fill="#101828"/><circle cx="68" cy="58" r="2.2" fill="#101828"/>'
+   +'<path d="M53 69q7 6 14 0" fill="none" stroke="#101828" stroke-width="2" stroke-linecap="round"/></svg>';
+}
+
+function matches(p, inst, edad, sector, modo){
+  if(p.i!==inst || p.a.indexOf(edad)<0) return false;
+  if(modo==='o') return p.m.indexOf('o')>=0;
+  return p.m.indexOf('d')>=0 && p.s.indexOf(sector)>=0;
+}
+
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function card(p, modo){
+  var modes = p.m==='do' ? 'A domicilio · Online' : (p.m==='d' ? 'A domicilio' : 'Online');
+  var ages = p.a.map(function(i){return EDAD[i];}).join(' · ');
+  var where = p.s.length ? p.s.map(function(i){return SECT[i];}).join(', ') : 'Clases por videollamada';
+  return '<article class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px">'
+   +'<div style="display:flex;align-items:center;gap:14px">'
+   +'<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;border:2px solid #E4E7EC">'+avatar(p)+'</div>'
+   +'<div style="min-width:0"><h3 style="font-size:18px">'+esc(p.n)+'</h3>'
+   +'<p style="margin:4px 0 0;font-size:14px;color:#475467">'+INST[p.i]+'</p>'
+   +'<p style="margin:4px 0 0;font-size:14px;color:#475467"><span style="color:#B45309" aria-hidden="true">★</span> <strong style="color:#101828">'+p.r+'</strong> de calificación</p></div></div>'
+   +'<p style="margin:0;font-size:15px;line-height:1.55;color:#344054">'+esc(p.bio)+'</p>'
+   +'<p style="margin:0;font-size:13px;color:#667085">'+esc(where)+'</p>'
+   +'<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag">'+modes+'</span><span class="tag">'+ages+'</span><span class="tag ok">Seleccionado por músicos</span></div>'
+   +'<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #E4E7EC;padding-top:16px;margin-top:auto">'
+   +'<span style="font-size:15px;color:#475467"><strong style="color:#101828;font-size:20px">$15</strong> por clase</span>'
+   +'<button type="button" class="btn btn-soft" data-trial>Clase de prueba</button></div></article>';
+}
+
+var modo = 'd';
+var bd = document.getElementById('m-d'), bo = document.getElementById('m-o');
+function setModo(m){ modo=m; bd.setAttribute('aria-pressed', m==='d'); bo.setAttribute('aria-pressed', m==='o'); }
+bd.onclick=function(){setModo('d');}; bo.onclick=function(){setModo('o');};
+
+function buscar(scroll){
+  var inst=document.getElementById('f-inst').value;
+  var edad=+document.getElementById('f-edad').value;
+  var sector=+document.getElementById('f-sector').value;
+  var list=PROFILES.filter(function(p){return matches(p,inst,edad,sector,modo);});
+  var t=document.getElementById('res-title'), s=document.getElementById('res-sub'), g=document.getElementById('res-grid');
+  var crit = INST[inst]+', '+EDAD[edad]+(modo==='o' ? ', online' : ', '+SECT[sector]+', a domicilio');
+  if(list.length){
+    t.textContent = list.length+(list.length===1?' profesor disponible':' profesores disponibles');
+    s.textContent = crit+'. Todos fueron seleccionados por músicos.';
+    g.innerHTML = list.map(function(p){return card(p,modo);}).join('');
+  } else {
+    t.textContent = 'Aún no hay profesores para esta búsqueda';
+    s.textContent = crit+'. Prueba con otra modalidad o sector.';
+    g.innerHTML = '';
+  }
+  if(scroll){ document.getElementById('resultados').scrollIntoView({behavior:'smooth',block:'start'}); }
+}
+document.getElementById('buscar').addEventListener('submit',function(e){e.preventDefault();buscar(true);});
+document.getElementById('res-grid').addEventListener('click',function(e){
+  var b=e.target.closest('[data-trial]'); if(!b) return;
+  b.textContent='Solicitud enviada (demo)'; b.disabled=true; b.style.opacity='.75';
+});
+
+document.getElementById('hero-av').innerHTML = avatar(PROFILES[0]);
+
+function listSide(id, items){
+  var el=document.getElementById(id);
+  items.forEach(function(t){
+    el.insertAdjacentHTML('beforeend','<div style="display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M5 12l5 5L20 7"/></svg><p style="margin:0;font-size:16px;line-height:1.55;color:#344054">'+t+'</p></div>');
+  });
+}
+listSide('side-fam',['Cada profesor pasa una selección hecha por músicos antes de aparecer.','Calificaciones visibles después de cada clase. Bajo 4,5, el profesor sale.','La primera clase puede ser online o en un lugar acordado.','Registro de inicio y fin de cada clase, con botón de alerta.']);
+listSide('side-prof',['Familias registradas con cédula, celular y pago a su nombre.','La clase llega pagada antes de que salgas de casa.','La dirección aparece solo cuando la reserva está confirmada.','Ves el perfil de la familia y puedes rechazar sin penalización.']);
+
+buscar(false);
+</script>
+</body>
+</html>
