@@ -81,7 +81,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:60
 <div><p style="margin:0;font-weight:600;font-size:18px">Andrea M.</p><p style="margin:4px 0 0;color:#D0D5DD;font-size:14px">Guitarra · Primera clase</p></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:#EAECF0">
-<p style="margin:0">Sábado, 10:00 · A domicilio</p><p style="margin:0">Pago confirmado · $15</p>
+<p style="margin:0">Sábado, 10:00 · A domicilio</p><p style="margin:0">Pago confirmado · $16</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <span style="background:#1E3A8A;color:#DBEAFE;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">Profesor seleccionado</span>
@@ -146,29 +146,37 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:60
 <script>
 /*DATA*/
 // Edades: 0 = 6 a 9, 1 = 10 a 12, 2 = 13 a 15, 3 = universitarios y adultos. Sectores: 0 Samborondón, 1 Guayaquil norte, 2 Guayaquil centro, 3 Vía a la Costa.
-// m: 'd' domicilio, 'o' online, 'do' ambas. p = tarifa por clase en dólares (la fija cada profesor).
+// m: 'd' domicilio, 'o' online, 'do' ambas. Tarifa en dólares fijada por cada profesor: p si da una sola modalidad; pd (domicilio) y po (online, más barata) si da ambas.
 // Para usar una foto real: agregar photo:'fotos/nombre.jpg' (o un data URI).
 var PROFILES = [
- {n:'Andrea M.',   i:'guitarra', a:[0,1,2,3], s:[0,1,2,3],   m:'do', p:15, r:'4,9', skin:'#E0A97F', hair:'#2B1B12', st:'long',  bg:'#DBEAFE', bio:'Guitarra clásica y popular. Enseña con canciones que ya conoces.'},
- {n:'Mateo V.',    i:'guitarra', a:[0,1,2,3], s:[0,1,2,3],   m:'do', p:14, r:'4,8', skin:'#F1C9A5', hair:'#4A2C17', st:'short', bg:'#FDE68A', bio:'Guitarra acústica y eléctrica. Clases de pocos acordes y mucha práctica.'},
- {n:'Camila R.',   i:'guitarra', a:[0,1,2,3], s:[0,1,2,3],   m:'do', p:12, r:'4,7', skin:'#C68642', hair:'#1C1410', st:'bun',   bg:'#FBCFE8', bio:'Guitarra pop y rock para preadolescentes, jóvenes y adultos.'},
- {n:'Javier P.',   i:'guitarra', a:[0,1,2,3], s:[1,2,3],   m:'d', p:13,         r:'4,6', skin:'#8D5524', hair:'#120D0A', st:'curly', bg:'#BBF7D0', bio:'Guitarra a domicilio en el norte, centro y vía a la Costa.'},
- {n:'Sofía L.',    i:'guitarra', a:[0,1,2,3], s:[],        m:'o', p:12, r:'4,8', skin:'#F6D7B8', hair:'#B8742A', st:'long',  bg:'#E9D5FF', bio:'Guitarra online con partituras y videos entre clases.'},
- {n:'Diego T.',    i:'guitarra', a:[0,1,2,3], s:[0,1,2],   m:'do', p:16, r:'4,7', skin:'#E0A97F', hair:'#241711', st:'short', bg:'#FED7AA', bio:'Guitarra de punteo y acompañamiento. Prepara presentaciones y bandas universitarias.'},
- {n:'Valentina Q.',i:'guitarra', a:[0,1,2,3], s:[0,1,2,3],   m:'do', p:15, r:'4,9', skin:'#F1C9A5', hair:'#6B3E1E', st:'bun',   bg:'#BAE6FD', bio:'Primeros pasos en la guitarra, con juegos y mucha paciencia.'},
- {n:'Esteban G.',  i:'guitarra', a:[0,1,2,3], s:[0,1,2,3],   m:'do', p:14, r:'4,6', skin:'#C68642', hair:'#1C1410', st:'curly', bg:'#FECACA', bio:'Guitarra para todas las edades, de principiante a intermedio.'},
- {n:'Daniel R.',   i:'piano',    a:[0,1,2,3], s:[0,1,2,3], m:'d', p:30, r:'4,9', skin:'#E0A97F', hair:'#1C1410', st:'short', bg:'#C7D2FE', bio:'Pianista con maestría. Lectura musical, audiciones y exámenes de conservatorio.'},
- {n:'Paula H.',    i:'piano',    a:[0,1,2,3], s:[0,1,2,3], m:'do', p:18, r:'4,8', skin:'#F6D7B8', hair:'#8A5A2B', st:'long',  bg:'#FBCFE8', bio:'Piano clásico y popular, con repertorio a elección del alumno.'},
- {n:'Martín S.',   i:'piano',    a:[0,1,2,3], s:[0,1,2,3], m:'do', p:14, r:'4,7', skin:'#C68642', hair:'#241711', st:'curly', bg:'#BBF7D0', bio:'Piano para los más pequeños, con teoría a través del juego.'},
- {n:'Isabela F.',  i:'piano',    a:[0,1,2,3], s:[],        m:'o', p:13, r:'4,8', skin:'#F1C9A5', hair:'#3B2314', st:'bun',   bg:'#FDE68A', bio:'Piano online con teclado o piano digital en casa.'},
- {n:'Ricardo A.',  i:'piano',    a:[0,1,2,3], s:[0,1,2,3], m:'d', p:13,         r:'4,6', skin:'#8D5524', hair:'#0F0B09', st:'short', bg:'#BAE6FD', bio:'Piano solo a domicilio, con horarios flexibles por la tarde.'},
- {n:'Lucía C.',    i:'violin',   a:[0,1,2,3], s:[0,1,2,3], m:'d', p:60, r:'4,9', skin:'#E0A97F', hair:'#2B1B12', st:'long',  bg:'#E9D5FF', bio:'Violín con formación de conservatorio y repertorio de orquesta. Nivel exigente.'},
- {n:'Andrés B.',   i:'violin',   a:[0,1,2,3], s:[0,1,2,3], m:'do', p:22, r:'4,7', skin:'#F1C9A5', hair:'#5A3A1E', st:'short', bg:'#FED7AA', bio:'Violín para niños, jóvenes y adultos con oído musical.'},
- {n:'Gabriela O.', i:'violin',   a:[0,1,2,3], s:[],        m:'o', p:14, r:'4,8', skin:'#C68642', hair:'#1C1410', st:'bun',   bg:'#BBF7D0', bio:'Violín online, con atención a la postura y la afinación.'},
- {n:'Renata D.',   i:'canto',    a:[0,1,2,3], s:[0,1,2,3], m:'do', p:25, r:'4,9', skin:'#F6D7B8', hair:'#7A4B22', st:'long',  bg:'#FBCFE8', bio:'Canto: respiración, afinación y confianza al cantar.'},
- {n:'Fernando J.', i:'canto',    a:[0,1,2,3], s:[0,1,2,3], m:'do', p:14, r:'4,6', skin:'#E0A97F', hair:'#241711', st:'curly', bg:'#C7D2FE', bio:'Canto popular y coros escolares y universitarios.'},
- {n:'Carolina N.', i:'canto',    a:[0,1,2,3], s:[0,1,2,3],   m:'do', p:13, r:'4,8', skin:'#8D5524', hair:'#120D0A', st:'bun',   bg:'#FDE68A', bio:'Canto para niños pequeños, con juegos de voz y ritmo.'},
- {n:'Pablo E.',    i:'canto',    a:[0,1,2,3], s:[0,1,2,3], m:'do', p:18, r:'4,7', skin:'#F1C9A5', hair:'#3B2314', st:'short', bg:'#BAE6FD', bio:'Canto y técnica vocal, a domicilio u online.'}
+ {n:'Andrea M.', i:'guitarra', a:[0,1,2], s:[0,1,2], m:'do', pd:16, po:13, r:'4,9', skin:'#E0A97F', hair:'#2B1B12', st:'long', bg:'#DBEAFE', bio:'Guitarra clásica y popular. Enseña con canciones que ya conoces.'},
+ {n:'Mateo V.', i:'guitarra', a:[0,1,2], s:[0,1,3], m:'d', p:15, r:'4,8', skin:'#F1C9A5', hair:'#4A2C17', st:'short', bg:'#FDE68A', bio:'Guitarra acústica y eléctrica a domicilio. Pocos acordes y mucha práctica.'},
+ {n:'Camila R.', i:'guitarra', a:[1,2,3], s:[1,2,3], m:'do', pd:14, po:12, r:'4,7', skin:'#C68642', hair:'#1C1410', st:'bun', bg:'#FBCFE8', bio:'Guitarra pop y rock para adolescentes, universitarios y adultos.'},
+ {n:'Javier P.', i:'guitarra', a:[1,2,3], s:[0,2,3], m:'d', p:14, r:'4,6', skin:'#8D5524', hair:'#120D0A', st:'curly', bg:'#BBF7D0', bio:'Guitarra a domicilio en el centro y la vía a la Costa.'},
+ {n:'Sofía L.', i:'guitarra', a:[0,1,2,3], s:[], m:'o', p:12, r:'4,8', skin:'#F6D7B8', hair:'#B8742A', st:'long', bg:'#E9D5FF', bio:'Guitarra online con partituras y videos entre clases.'},
+ {n:'Diego T.', i:'guitarra', a:[2,3], s:[], m:'o', p:13, r:'4,7', skin:'#E0A97F', hair:'#241711', st:'short', bg:'#FED7AA', bio:'Guitarra de punteo y acompañamiento, online. Prepara bandas universitarias.'},
+ {n:'Valentina Q.', i:'guitarra', a:[0,1], s:[0,1,2,3], m:'d', p:16, r:'4,9', skin:'#F1C9A5', hair:'#6B3E1E', st:'bun', bg:'#BAE6FD', bio:'Primeros pasos en la guitarra, con juegos y mucha paciencia.'},
+ {n:'Esteban G.', i:'guitarra', a:[1,2,3], s:[0,1,2], m:'do', pd:15, po:12, r:'4,6', skin:'#C68642', hair:'#1C1410', st:'curly', bg:'#FECACA', bio:'Guitarra de principiante a intermedio, para jóvenes y adultos.'},
+ {n:'Daniel R.', i:'piano', a:[1,2,3], s:[0,1,2,3], m:'d', p:30, r:'4,9', skin:'#E0A97F', hair:'#1C1410', st:'short', bg:'#C7D2FE', bio:'Pianista con maestría. Lectura musical, audiciones y exámenes de conservatorio.'},
+ {n:'Paula H.', i:'piano', a:[1,2,3], s:[0,1,2], m:'do', pd:20, po:16, r:'4,8', skin:'#F6D7B8', hair:'#8A5A2B', st:'long', bg:'#FBCFE8', bio:'Piano clásico y popular, con repertorio a elección del alumno.'},
+ {n:'Martín S.', i:'piano', a:[0,1,2], s:[0,1,2,3], m:'do', pd:15, po:12, r:'4,7', skin:'#C68642', hair:'#241711', st:'curly', bg:'#BBF7D0', bio:'Piano para los más pequeños, con teoría a través del juego.'},
+ {n:'Isabela F.', i:'piano', a:[0,1,2,3], s:[], m:'o', p:13, r:'4,8', skin:'#F1C9A5', hair:'#3B2314', st:'bun', bg:'#FDE68A', bio:'Piano online con teclado o piano digital en casa.'},
+ {n:'Ricardo A.', i:'piano', a:[0,1,2,3], s:[0,1,2,3], m:'d', p:14, r:'4,6', skin:'#8D5524', hair:'#0F0B09', st:'short', bg:'#BAE6FD', bio:'Piano solo a domicilio, con horarios flexibles por la tarde.'},
+ {n:'Lucía C.', i:'violin', a:[0,1,2,3], s:[0,1,2,3], m:'d', p:60, r:'4,9', skin:'#E0A97F', hair:'#2B1B12', st:'long', bg:'#E9D5FF', bio:'Violín con formación de conservatorio y repertorio de orquesta. Nivel exigente.'},
+ {n:'Andrés B.', i:'violin', a:[0,1,2,3], s:[0,1,2,3], m:'do', pd:24, po:18, r:'4,7', skin:'#F1C9A5', hair:'#5A3A1E', st:'short', bg:'#FED7AA', bio:'Violín para niños, jóvenes y adultos con oído musical.'},
+ {n:'Gabriela O.', i:'violin', a:[0,1,2,3], s:[], m:'o', p:14, r:'4,8', skin:'#C68642', hair:'#1C1410', st:'bun', bg:'#BBF7D0', bio:'Violín online, con atención a la postura y la afinación.'},
+ {n:'Renata D.', i:'canto', a:[0,1,2,3], s:[0,1,2,3], m:'do', pd:28, po:22, r:'4,9', skin:'#F6D7B8', hair:'#7A4B22', st:'long', bg:'#FBCFE8', bio:'Canto: respiración, afinación y confianza al cantar.'},
+ {n:'Fernando J.', i:'canto', a:[0,1,2], s:[0,1,2,3], m:'d', p:15, r:'4,6', skin:'#E0A97F', hair:'#241711', st:'curly', bg:'#C7D2FE', bio:'Canto popular y coros escolares, a domicilio.'},
+ {n:'Carolina N.', i:'canto', a:[0,1,2,3], s:[], m:'o', p:12, r:'4,8', skin:'#8D5524', hair:'#120D0A', st:'bun', bg:'#FDE68A', bio:'Canto online con juegos de voz y ritmo, desde niños hasta adultos.'},
+ {n:'Pablo E.', i:'canto', a:[1,2,3], s:[0,1,2,3], m:'do', pd:20, po:16, r:'4,7', skin:'#F1C9A5', hair:'#3B2314', st:'short', bg:'#BAE6FD', bio:'Canto y técnica vocal para jóvenes y adultos, a domicilio u online.'},
+ {n:'Emilia T.', i:'violin', a:[0,1,2,3], s:[0,1,2,3], m:'do', pd:19, po:15, r:'4,8', skin:'#F6D7B8', hair:'#5A3A1E', st:'long', bg:'#DBEAFE', bio:'Violín para todas las edades, con repertorio clásico y popular.'},
+ {n:'Nicolás P.', i:'violin', a:[0,1,2], s:[0,1,2,3], m:'d', p:18, r:'4,7', skin:'#C68642', hair:'#1C1410', st:'short', bg:'#FDE68A', bio:'Violín a domicilio para niños y adolescentes, con paciencia y método.'},
+ {n:'Daniela K.', i:'violin', a:[1,2,3], s:[0,1,2,3], m:'d', p:17, r:'4,6', skin:'#E0A97F', hair:'#8A5A2B', st:'bun', bg:'#FBCFE8', bio:'Violín a domicilio para adolescentes, universitarios y adultos.'},
+ {n:'Gonzalo M.', i:'canto', a:[0,1,2,3], s:[0,1,2,3], m:'d', p:17, r:'4,8', skin:'#8D5524', hair:'#0F0B09', st:'curly', bg:'#BBF7D0', bio:'Canto y preparación vocal para coros, bandas y presentaciones.'},
+ {n:'Marisol V.', i:'canto', a:[0,1,2,3], s:[0,1,2,3], m:'do', pd:21, po:17, r:'4,9', skin:'#F1C9A5', hair:'#3B2314', st:'long', bg:'#E9D5FF', bio:'Canto lírico y popular, con trabajo de respiración y postura.'},
+ {n:'Federico L.', i:'piano', a:[0,1,2,3], s:[0,1,2,3], m:'d', p:18, r:'4,7', skin:'#F6D7B8', hair:'#241711', st:'short', bg:'#BAE6FD', bio:'Piano a domicilio: lectura, repertorio y teoría para todas las edades.'},
+ {n:'Natalia S.', i:'piano', a:[0,1,2], s:[0,1,2,3], m:'d', p:16, r:'4,8', skin:'#C68642', hair:'#1C1410', st:'bun', bg:'#FED7AA', bio:'Piano para niños y adolescentes, con ejercicios cortos y constantes.'},
+ {n:'Joaquín R.', i:'guitarra', a:[1,2,3], s:[], m:'o', p:13, r:'4,6', skin:'#E0A97F', hair:'#4A2C17', st:'curly', bg:'#FECACA', bio:'Guitarra online para adolescentes y adultos, con sesiones grabadas.'}
 ];
 /*END*/
 
@@ -202,6 +210,7 @@ function matches(p, inst, edad, sector, modo){
 
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
+function price(p){ return p.m==='do' ? (modo==='o' ? p.po : p.pd) : p.p; }
 function card(p, modo){
   var modes = p.m==='do' ? 'A domicilio · Online' : (p.m==='d' ? 'A domicilio' : 'Online');
   var ages = p.a.map(function(i){return EDAD[i];}).join(' · ');
@@ -216,7 +225,7 @@ function card(p, modo){
    +'<p style="margin:0;font-size:13px;color:#667085">'+esc(where)+' · Tarifa fijada por el profesor</p>'
    +'<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag">'+modes+'</span><span class="tag">'+ages+'</span><span class="tag ok">Seleccionado por músicos</span></div>'
    +'<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #E4E7EC;padding-top:16px;margin-top:auto">'
-   +'<span style="font-size:15px;color:#475467"><strong style="color:#101828;font-size:20px">$'+p.p+'</strong> por clase</span>'
+   +'<div style="line-height:1.25"><span style="font-size:15px;color:#475467"><strong style="color:#101828;font-size:26px">$'+price(p)+'</strong> por clase</span>'+(p.m==='do'?'<div style="font-size:13px;color:#667085;margin-top:2px">'+(modo==='o'?'A domicilio: $'+p.pd:'Online: $'+p.po)+'</div>':'')+'</div>'
    +'<button type="button" class="btn btn-soft" data-trial>Reservar clase</button></div></article>';
 }
 
